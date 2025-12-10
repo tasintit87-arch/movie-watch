@@ -1,0 +1,199 @@
+<!--
+  Movie Watch Website Template
+  ----------------------------
+  Usage:
+  1. This is a single-file HTML template ready for GitHub Pages.
+     Save as `index.html` in a repository and enable GitHub Pages (branch: main, folder: root).
+  2. Replace the example YouTube VIDEO_IDs below with your own (or public-domain) video IDs.
+  3. If you have a direct .mp4 file and want a Download button, add a data-download attribute with the direct file URL.
+     Example video item format in the HTML list:
+       <button class="video-btn" data-youtube="VIDEO_ID" data-title="Title" data-desc="Description" data-download="https://example.com/movie.mp4">Play Now</button>
+  4. IMPORTANT: Do NOT upload or link to copyrighted movies you don't own rights for.
+
+  Features:
+  - Responsive layout
+  - Embedded YouTube player
+  - Stack of "Play Now" buttons (vertically)
+  - Download button appears only when a direct download link is provided
+  - Lightweight JavaScript (no frameworks)
+-->
+
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Watch Movies — Free Template</title>
+  <meta name="description" content="Simple movie watch template with YouTube embed for GitHub Pages" />
+
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b6b;--text:#e6eef8}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;font-size:16px;background:linear-gradient(180deg,#071428 0%, #081826 100%);color:var(--text)}
+    .container{max-width:1100px;margin:30px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{background:linear-gradient(90deg,#ff9a9e,#fad0c4);color:#081426;padding:8px 12px;border-radius:10px;font-weight:700}
+    h1{margin:0;font-size:1.3rem}
+    p.lead{margin:0;color:#b8c7da}
+
+    .layout{display:grid;grid-template-columns:330px 1fr;gap:18px}
+
+    /* left column (buttons list) */
+    .left{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px}
+    .left h2{margin:0 0 10px 0;font-size:1rem}
+    .video-list{display:flex;flex-direction:column;gap:10px}
+    .video-btn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);cursor:pointer}
+    .video-btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    .video-btn .num{background:rgba(0,0,0,0.25);padding:6px 8px;border-radius:8px;font-weight:700}
+
+    /* right column (player) */
+    .player-card{background:var(--card);padding:18px;border-radius:12px}
+    .player{position:relative;padding-top:56.25%;overflow:hidden;border-radius:10px;background:#000}
+    .player iframe, .player video{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .meta .title{font-weight:700}
+    .meta .desc{color:#9fb0c9;font-size:0.94rem;margin-top:6px}
+
+    .actions{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;border:0}
+    .btn-play{background:var(--accent);color:#081426}
+    .btn-download{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text)}
+    .btn-hidden{display:none}
+
+    footer{margin-top:18px;color:#9fb0c9;font-size:0.9rem}
+
+    @media (max-width:880px){.layout{grid-template-columns:1fr}.left{order:2}.player-card{order:1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">WATCH</div>
+      <div>
+        <h1>Simple Movie Watch Template</h1>
+        <p class="lead">GitHub Pages দিয়ে চালানোর জন্য তৈরি করা এক পেজ টেমপ্লেট — YouTube Embed সহ</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT: stacked Play Now buttons -->
+      <aside class="left">
+        <h2>Play Now — Click to watch</h2>
+        <div class="video-list" id="videoList">
+          <!-- Example buttons: change data-youtube to your video ID. Add data-download for direct file URLs if available. -->
+
+          <button class="video-btn" data-youtube="Hb6H0WxUfPg" data-title="Example Movie 1" data-desc="This is an example movie (YouTube)." data-download="">
+            <span class="num">1</span>
+            <div>
+              <div style="font-weight:700">Example Movie 1</div>
+              <div style="font-size:0.9rem;color:#9fb0c9">Duration: 1:42:00 • Drama</div>
+            </div>
+          </button>
+
+          <button class="video-btn" data-youtube="dQw4w9WgXcQ" data-title="Example Movie 2" data-desc="Another example movie. Use your own allowed videos." data-download="https://example.com/your-movie-2.mp4">
+            <span class="num">2</span>
+            <div>
+              <div style="font-weight:700">Example Movie 2</div>
+              <div style="font-size:0.9rem;color:#9fb0c9">Duration: 0:03:33 • Short</div>
+            </div>
+          </button>
+
+          <button class="video-btn" data-youtube="Hb6H0WxUfPg" data-title="Example Movie 3" data-desc="Public domain or your own content recommended." data-download="">
+            <span class="num">3</span>
+            <div>
+              <div style="font-weight:700">Example Movie 3</div>
+              <div style="font-size:0.9rem;color:#9fb0c9">Duration: 0:12:10 • Documentary</div>
+            </div>
+          </button>
+
+        </div>
+
+        <hr style="margin:14px 0;border-color:rgba(255,255,255,0.03)" />
+        <div style="font-size:0.9rem;color:#9fb0c9">নোট: আপনি চাইলে এই তালিকা থেকে অনায়াসে আইটেম যোগ / বাদ করতে পারবেন।</div>
+      </aside>
+
+      <!-- RIGHT: player and meta -->
+      <main class="player-card">
+        <div class="player" id="playerContainer">
+          <!-- Default player uses the first video's YouTube ID from the list -->
+          <iframe id="ytPlayer" src="https://www.youtube.com/embed/Hb6H0WxUfPg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="meta">
+          <div>
+            <div class="title" id="videoTitle">Example Movie 1</div>
+            <div class="desc" id="videoDesc">This is an example movie (YouTube).</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-play" id="openInNew">Open in YouTube</button>
+            <a id="downloadLink" class="btn btn-download btn-hidden" download>Download</a>
+          </div>
+        </div>
+
+        <footer>
+          <small>⚠️ সতর্কতা: কপিরাইটেড কনটেন্ট আপনি যদি অনুমতি ছাড়া শেয়ার করেন, তখন সমস্যা হতে পারে। কেবল আপনার নিজের বা public-domain ভিডিও ব্যবহার করুন।</small>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    // Initialization
+    const list = document.getElementById('videoList');
+    const buttons = Array.from(document.querySelectorAll('.video-btn'));
+    const ytPlayer = document.getElementById('ytPlayer');
+    const titleEl = document.getElementById('videoTitle');
+    const descEl = document.getElementById('videoDesc');
+    const downloadLink = document.getElementById('downloadLink');
+    const openInNew = document.getElementById('openInNew');
+
+    function setActive(btn){
+      buttons.forEach(b => b.style.outline = '');
+      btn.style.outline = '2px solid rgba(255,255,255,0.06)';
+    }
+
+    function loadVideoFromButton(btn){
+      const vid = btn.dataset.youtube;
+      const title = btn.dataset.title || 'Untitled';
+      const desc = btn.dataset.desc || '';
+      const download = btn.dataset.download || '';
+
+      // Update iframe (YouTube embed)
+      if(vid){
+        ytPlayer.src = `https://www.youtube.com/embed/${vid}`;
+        openInNew.onclick = () => window.open(`https://www.youtube.com/watch?v=${vid}`, '_blank');
+        openInNew.classList.remove('btn-hidden');
+      } else {
+        // If you want local mp4 playback, replace iframe with a <video> tag dynamically.
+        // For simplicity this template uses YouTube embeds.
+        openInNew.classList.add('btn-hidden');
+      }
+
+      // Update meta
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+
+      // Download link
+      if(download && download.trim().length>0){
+        downloadLink.href = download;
+        downloadLink.classList.remove('btn-hidden');
+      } else {
+        downloadLink.classList.add('btn-hidden');
+      }
+
+      setActive(btn);
+    }
+
+    // Attach event listeners
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => loadVideoFromButton(btn));
+    });
+
+    // Load first video on page load
+    if(buttons.length) loadVideoFromButton(buttons[0]);
+
+  </script>
+</body>
+</html>
